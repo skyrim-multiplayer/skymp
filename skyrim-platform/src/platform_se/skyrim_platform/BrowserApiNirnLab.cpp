@@ -144,7 +144,7 @@ void BrowserApiNirnLab::ApiInit()
     .objectName = "skyrimPlatform",
     .funcName = "sendMessage",
     .callbackData = {
-      .callback = [](const char** a_args, int a_argsCount) {
+      .callback = [](NL::CEF::IBrowser*, const char** a_args, int a_argsCount) {
         std::vector<std::string> args{a_args, a_args + a_argsCount};
         SkyrimPlatform::GetSingleton()->AddTickTask(
           [args = std::move(args)](Napi::Env env) {
