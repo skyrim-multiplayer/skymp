@@ -8,8 +8,7 @@ Here is everything you need to know:
 
 ## Supported Games
 
-- Steam latest (currently Skyrim SE/AE 1.6.1170)
-- Skyrim SE/AE 1.6.640
+- Steam latest (currently Skyrim SE/AE 1.7.104)
 - Skyrim SE 1.5.97.0.8 (Deprecated, not accepting bugs anymore)
 
 ## For Mod Creators
