@@ -260,7 +260,7 @@ bool Browser::ReadAny(const GroupStack* parentGrStack)
     if (utils::Is<espm::KYWD>(t)) {
       pImpl->keywords.push_back(recHeader);
     }
-	
+
     if (utils::Is<espm::LCRT>(t)) {
       pImpl->locationRefTypes.push_back(recHeader);
     }
