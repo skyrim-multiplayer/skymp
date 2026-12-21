@@ -8,6 +8,7 @@
 #include "libespm/GroupDataInternal.h"
 #include "libespm/GroupUtils.h"
 #include "libespm/KYWD.h"
+#include "libespm/LCRT.h"
 #include "libespm/LCTN.h"
 #include "libespm/NAVM.h"
 #include "libespm/NavMeshKey.h"
@@ -45,6 +46,7 @@ struct Browser::Impl
   std::vector<const RecordHeader*> objectReferences;
   std::vector<const RecordHeader*> constructibleObjects;
   std::vector<const RecordHeader*> keywords;
+  std::vector<const RecordHeader*> locationRefTypes;
   std::vector<const RecordHeader*> locations;
   std::vector<const RecordHeader*> factions;
   std::vector<const RecordHeader*> quests;
@@ -124,6 +126,9 @@ const std::vector<const RecordHeader*>& Browser::GetRecordsByType(
   if (!std::strcmp(type, espm::KYWD::kType)) {
     return pImpl->keywords;
   }
+  if (!std::strcmp(type, espm::LCRT::kType)) {
+    return pImpl->locationRefTypes;
+  }
   if (!std::strcmp(type, espm::LCTN::kType)) {
     return pImpl->locations;
   }
@@ -140,7 +145,7 @@ const std::vector<const RecordHeader*>& Browser::GetRecordsByType(
     return pImpl->cells;
   }
   throw std::runtime_error("GetRecordsByType currently supports only REFR, "
-                           "COBJ, KYWD, LCTN, FACT, QUST, WRLD and CELL "
+                           "COBJ, KYWD, LCRT, LCTN, FACT, QUST, WRLD and CELL "
                            "records");
 }
 
@@ -254,6 +259,10 @@ bool Browser::ReadAny(const GroupStack* parentGrStack)
 
     if (utils::Is<espm::KYWD>(t)) {
       pImpl->keywords.push_back(recHeader);
+    }
+
+    if (utils::Is<espm::LCRT>(t)) {
+      pImpl->locationRefTypes.push_back(recHeader);
     }
 
     if (utils::Is<espm::LCTN>(t)) {
